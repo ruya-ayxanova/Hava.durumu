@@ -1,1 +1,15 @@
 
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_location">📍 Konumum</string>
+    <string name="my_place">Konumum</string>
+    <string name="btn_add">+ Ekle</string>
+    <string name="btn_del">Sil</string>
+    <string name="add_place_title">Yer ekle</string>
+    <string name="add_place_hint">Şehir veya ilçe adı</string>
+    <string name="add">Ekle</string>
+    <string name="cancel">İptal</string>
+    <string name="place_not_found">Yer bulunamadı</string>
+    <string name="location_off">Konum kapalı</string>
+    <string name="loading_location">Konum alınıyor…</string>
+</resources>

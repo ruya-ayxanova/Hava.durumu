@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_location">📍 My location</string>
+    <string name="my_place">My location</string>
+    <string name="btn_add">+ Add</string>
+    <string name="btn_del">Delete</string>
+    <string name="add_place_title">Add place</string>
+    <string name="add_place_hint">City or district name</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="place_not_found">Place not found</string>
+    <string name="location_off">Location is off</string>
+    <string name="loading_location">Getting location…</string>
+</resources>

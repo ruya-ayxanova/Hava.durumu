@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
     private val places = mutableListOf<Place>()
     private var myLoc: Place? = null
     private val sites = listOf(
-        "MGM", "Yr.no", "Meteoblue", "AccuWeather", "Weather.com", "Windy", "Ventusky"
+        "Windy", "Ventusky", "Yr.no", "Meteoblue", "AccuWeather", "Weather.com", "MGM"
     )
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -158,9 +158,9 @@ class MainActivity : AppCompatActivity() {
             setMy(last)
         } else if (providers.isNotEmpty()) {
             LocationManagerCompat.getCurrentLocation(
-    lm, providers.first(), null as androidx.core.os.CancellationSignal?, mainExecutor,
-    androidx.core.util.Consumer<Location> { loc -> if (loc != null) setMy(loc) }
-)
+                lm, providers.first(), null as androidx.core.os.CancellationSignal?, mainExecutor,
+                androidx.core.util.Consumer<Location> { loc -> if (loc != null) setMy(loc) }
+            )
         } else {
             Toast.makeText(this, "Konum kapalı", Toast.LENGTH_SHORT).show()
         }
@@ -208,13 +208,14 @@ class MainActivity : AppCompatActivity() {
         val la = String.format(Locale.US, "%.4f", p.lat)
         val lo = String.format(Locale.US, "%.4f", p.lon)
         val enc = URLEncoder.encode(p.name, "UTF-8")
-        return when (site) { 
-            1 -> "https://www.yr.no/en/forecast/daily-table/$la,$lo"
-            2 -> "https://www.meteoblue.com/en/weather/week/${la}N${lo}E"
-            3 -> "https://www.accuweather.com/en/search-locations?query=$enc"
-            4 -> "https://weather.com/weather/today/l/$la,$lo"
-            5 -> "https://www.windy.com/$la/$lo?$la,$lo,8"
-            else -> "https://www.ventusky.com/?p=$la;$lo;8&l=temperature-2m"
+        return when (sites.getOrNull(site)) {
+            "Windy" -> "https://www.windy.com/$la/$lo?$la,$lo,8"
+            "Ventusky" -> "https://www.ventusky.com/?p=$la;$lo;8&l=temperature-2m"
+            "Yr.no" -> "https://www.yr.no/en/forecast/daily-table/$la,$lo"
+            "Meteoblue" -> "https://www.meteoblue.com/en/weather/week/${la}N${lo}E"
+            "AccuWeather" -> "https://www.accuweather.com/en/search-locations?query=$enc"
+            "Weather.com" -> "https://weather.com/weather/today/l/$la,$lo"
+            else -> "https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?m=${ascii(p.name)}"
         }
     }
 }

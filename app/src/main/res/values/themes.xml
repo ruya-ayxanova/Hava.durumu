@@ -2,15 +2,23 @@
 <resources>
     <color name="ic_bg">#1E3A8A</color>
 
-    <style name="Theme.Hava" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.Hava" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">#1E6FD9</item>
         <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D6E6FF</item>
+        <item name="colorOnPrimaryContainer">#001B3E</item>
         <item name="colorSecondary">#0EA5E9</item>
-        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorSurface">#F7FAFF</item>
+        <item name="colorSurfaceContainer">#E6EEFA</item>
         <item name="android:colorBackground">#F2F7FF</item>
-        <item name="android:statusBarColor">#F2F7FF</item>
-        <item name="android:navigationBarColor">#F2F7FF</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Hava.Label</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Hava.Body</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Hava.Title</item>
     </style>
 </resources>

@@ -15,7 +15,6 @@ import android.widget.EditText
 import android.widget.AdapterView
 import android.widget.Spinner
 import android.widget.Toast
-import com.google.android.material.color.DynamicColors
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.location.LocationManagerCompat
@@ -43,7 +42,6 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        DynamicColors.applyToActivityIfAvailable(this)
         setContentView(R.layout.activity_main)
 
         web = findViewById(R.id.web)
@@ -92,7 +90,7 @@ class MainActivity : AppCompatActivity() {
     // ---------- Yerler ----------
     private fun refreshSpinner() {
         adapter.clear()
-        adapter.add("📍 Konumum")
+        adapter.add(getString(R.string.my_location))
         places.forEach { adapter.add(it.name) }
         adapter.notifyDataSetChanged()
     }
@@ -113,15 +111,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun addDialog() {
-        val input = EditText(this).apply { hint = "Şehir veya ilçe adı" }
+        val input = EditText(this).apply { hint = getString(R.string.add_place_hint) }
         AlertDialog.Builder(this)
-            .setTitle("Yer ekle")
+            .setTitle(getString(R.string.add_place_title))
             .setView(input)
-            .setPositiveButton("Ekle") { _, _ ->
+            .setPositiveButton(getString(R.string.add)) { _, _ ->
                 val q = input.text.toString().trim()
                 if (q.isNotEmpty()) geocode(q)
             }
-            .setNegativeButton("İptal", null)
+            .setNegativeButton(getString(R.string.cancel), null)
             .show()
     }
 
@@ -129,11 +127,11 @@ class MainActivity : AppCompatActivity() {
         Thread {
             val r = try {
                 @Suppress("DEPRECATION")
-                Geocoder(this, Locale("tr", "TR")).getFromLocationName(q, 1)?.firstOrNull()
+                Geocoder(this, Locale.getDefault()).getFromLocationName(q, 1)?.firstOrNull()
             } catch (e: Exception) { null }
             runOnUiThread {
                 if (r == null) {
-                    Toast.makeText(this, "Yer bulunamadı", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.place_not_found), Toast.LENGTH_SHORT).show()
                 } else {
                     places.add(Place(q, r.latitude, r.longitude))
                     savePlaces()
@@ -164,7 +162,7 @@ class MainActivity : AppCompatActivity() {
                 androidx.core.util.Consumer<Location> { loc -> if (loc != null) setMy(loc) }
             )
         } else {
-            Toast.makeText(this, "Konum kapalı", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.location_off), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -177,9 +175,9 @@ class MainActivity : AppCompatActivity() {
         Thread {
             val name = try {
                 @Suppress("DEPRECATION")
-                val a = Geocoder(this, Locale("tr", "TR")).getFromLocation(loc.latitude, loc.longitude, 1)?.firstOrNull()
-                a?.adminArea ?: a?.locality ?: "Konumum"
-            } catch (e: Exception) { "Konumum" }
+                val a = Geocoder(this, Locale.getDefault()).getFromLocation(loc.latitude, loc.longitude, 1)?.firstOrNull()
+                a?.adminArea ?: a?.locality ?: getString(R.string.my_place)
+            } catch (e: Exception) { getString(R.string.my_place) }
             runOnUiThread {
                 myLoc = Place(name, loc.latitude, loc.longitude)
                 show()
@@ -196,7 +194,7 @@ class MainActivity : AppCompatActivity() {
     private fun show() {
         val p = current()
         if (p == null) {
-            web.loadData("<h3 style='font-family:sans-serif'>Konum alınıyor…</h3>", "text/html", "UTF-8")
+            web.loadData("<h3 style='font-family:sans-serif'>${getString(R.string.loading_location)}</h3>", "text/html", "UTF-8")
             return
         }
         web.loadUrl(url(tabs.selectedTabPosition, p))
@@ -210,13 +208,15 @@ class MainActivity : AppCompatActivity() {
         val la = String.format(Locale.US, "%.4f", p.lat)
         val lo = String.format(Locale.US, "%.4f", p.lon)
         val enc = URLEncoder.encode(p.name, "UTF-8")
+        val lang = if (Locale.getDefault().language == "tr") "tr" else "en"
+        val wlang = if (lang == "tr") "tr-TR" else "en-US"
         return when (sites.getOrNull(site)) {
             "Windy" -> "https://www.windy.com/$la/$lo?$la,$lo,8"
             "Ventusky" -> "https://www.ventusky.com/?p=$la;$lo;8&l=temperature-2m"
             "Yr.no" -> "https://www.yr.no/en/forecast/daily-table/$la,$lo"
             "Meteoblue" -> "https://www.meteoblue.com/en/weather/week/${la}N${lo}E"
-            "AccuWeather" -> "https://www.accuweather.com/en/search-locations?query=$enc"
-            "Weather.com" -> "https://weather.com/weather/today/l/$la,$lo"
+            "AccuWeather" -> "https://www.accuweather.com/$lang/search-locations?query=$enc"
+            "Weather.com" -> "https://weather.com/$wlang/weather/today/l/$la,$lo"
             else -> "https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?m=${ascii(p.name)}"
         }
     }

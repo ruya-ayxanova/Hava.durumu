@@ -15,6 +15,7 @@ import android.widget.EditText
 import android.widget.AdapterView
 import android.widget.Spinner
 import android.widget.Toast
+import com.google.android.material.color.DynamicColors
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.location.LocationManagerCompat
@@ -42,6 +43,7 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        DynamicColors.applyToActivityIfAvailable(this)
         setContentView(R.layout.activity_main)
 
         web = findViewById(R.id.web)

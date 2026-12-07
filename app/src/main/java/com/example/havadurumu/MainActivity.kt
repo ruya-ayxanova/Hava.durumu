@@ -208,8 +208,7 @@ class MainActivity : AppCompatActivity() {
         val la = String.format(Locale.US, "%.4f", p.lat)
         val lo = String.format(Locale.US, "%.4f", p.lon)
         val enc = URLEncoder.encode(p.name, "UTF-8")
-        return when (site) {
-            0 -> "https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?m=" + URLEncoder.encode(ascii(p.name), "UTF-8")
+        return when (site) { 
             1 -> "https://www.yr.no/en/forecast/daily-table/$la,$lo"
             2 -> "https://www.meteoblue.com/en/weather/week/${la}N${lo}E"
             3 -> "https://www.accuweather.com/en/search-locations?query=$enc"
